@@ -108,3 +108,7 @@ main { flex: 1; display: flex; flex-direction: column; align-items: center; padd
 .winner-actions { display: flex; flex-direction: column; gap: 10px; }
 
 footer { text-align: center; padding: 12px; color: #64748b; font-size: .75rem; }
+
+.brand{display:flex;align-items:center;gap:12px;min-width:0}
+.logo-sut{height:38px;width:auto;display:block;flex:none}
+@media(max-width:420px){.logo-sut{height:28px}.topbar h1{font-size:1.1rem}}
