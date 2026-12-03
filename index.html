@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>عجلة الحظ | Spin the Wheel</title>
+<meta name="description" content="عجلة قرعة بسيطة تشتغل أوفلاين | A simple offline spin-the-wheel app">
+<meta name="theme-color" content="#0f172a">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icons/icon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="icons/icon-192.png">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="topbar">
+  <h1 data-i18n="title">عجلة الحظ</h1>
+  <div class="top-actions">
+    <button id="sound-btn" class="icon-btn" aria-label="sound">🔊</button>
+    <button id="lang-btn" class="icon-btn lang">EN</button>
+  </div>
+</header>
+
+<main>
+  <section id="setup-screen" class="screen">
+    <h2 data-i18n="setupTitle">جهّز عجلتك</h2>
+    <div class="count-row">
+      <span data-i18n="countLabel">عدد الاختيارات</span>
+      <div class="stepper">
+        <button id="count-minus" type="button" aria-label="minus">−</button>
+        <span id="count-value">6</span>
+        <button id="count-plus" type="button" aria-label="plus">+</button>
+      </div>
+    </div>
+    <div id="inputs" class="inputs"></div>
+    <button id="start-btn" class="primary" type="button" data-i18n="start">دوّر العجلة</button>
+    <p class="hint" data-i18n="hint">اكتب الاختيارات واضغط Enter للتدوير</p>
+  </section>
+
+  <section id="wheel-screen" class="screen hidden">
+    <div class="wheel-stage">
+      <div id="wheel-wrap">
+        <canvas id="wheel"></canvas>
+      </div>
+      <div class="pointer" aria-hidden="true"></div>
+    </div>
+    <div class="wheel-actions">
+      <button id="spin-btn" class="primary" type="button" data-i18n="spin">دوّر</button>
+      <button id="edit-btn" class="ghost" type="button" data-i18n="edit">عدّل الاختيارات</button>
+    </div>
+  </section>
+</main>
+
+<div id="winner-overlay" class="hidden">
+  <canvas id="confetti"></canvas>
+  <div class="winner-card">
+    <div class="winner-label" data-i18n="winnerIs">الفائز</div>
+    <div id="winner-name"></div>
+    <div class="winner-actions">
+      <button id="again-btn" class="primary" type="button" data-i18n="again">دوّر تاني</button>
+      <button id="overlay-edit-btn" class="ghost" type="button" data-i18n="edit">عدّل الاختيارات</button>
+    </div>
+  </div>
+</div>
+
+<footer><span data-i18n="offline">يشتغل أوفلاين بعد أول فتحة</span></footer>
+<script src="app.js"></script>
+</body>
+</html>
