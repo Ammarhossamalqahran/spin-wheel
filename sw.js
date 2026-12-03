@@ -1,4 +1,4 @@
-const CACHE = 'spin-wheel-v2';
+const CACHE = 'spin-wheel-v3';
 const ASSETS = [
   './',
   'index.html',

@@ -260,7 +260,10 @@ function drawWheel(rot) {
 
     ctx.save();
     ctx.rotate(a0 + seg / 2);
-    ctx.textAlign = 'right';
+    // keep text upright: flip labels that point into the left half
+    const flip = Math.cos(a0 + seg / 2) < 0;
+    if (flip) ctx.rotate(Math.PI);
+    ctx.textAlign = flip ? 'left' : 'right';
     ctx.textBaseline = 'middle';
     ctx.fillStyle = '#fff';
     ctx.shadowColor = 'rgba(0,0,0,.4)';
@@ -273,7 +276,7 @@ function drawWheel(rot) {
       fs -= 1;
       ctx.font = '700 ' + fs + 'px system-ui, Tahoma, Arial, sans-serif';
     }
-    ctx.fillText(label, R * 0.9, 0, maxW);
+    ctx.fillText(label, flip ? -R * 0.9 : R * 0.9, 0);
     ctx.restore();
   }
   ctx.beginPath();
