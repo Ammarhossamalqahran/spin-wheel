@@ -334,8 +334,11 @@ function finishSpin() {
   wheelWrap.classList.add('zoomed');
   winnerName.textContent = segments[idx];
   audio.win();
-  confetti.start();
-  setTimeout(() => overlay.classList.add('show'), 750);
+  setTimeout(() => {
+    overlay.classList.remove('hidden');
+    requestAnimationFrame(() => overlay.classList.add('show'));
+    confetti.start();
+  }, 750);
 }
 
 function hideWinner() {
