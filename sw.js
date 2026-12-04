@@ -1,4 +1,4 @@
-const CACHE = 'spin-wheel-v4';
+const CACHE = 'spin-wheel-v5';
 const ASSETS = [
   './',
   'index.html',
@@ -7,6 +7,7 @@ const ASSETS = [
   'manifest.webmanifest',
   'icons/icon.svg',
   'img/sut-logo.png',
+  'img/ofoq-logo.png',
   'icons/icon-192.png',
   'icons/icon-512.png'
 ];
